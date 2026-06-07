@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Neetu Sodhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:           #FAFAF7;
+    --bg-card:      #FFFFFF;
+    --bg-dark:      #0A0A0A;
+    --black:        #0A0A0A;
+    --body-text:    #444444;
+    --light-text:   #888888;
+    --border:       #E5E2DB;
+    --green:        #2D6A00;
+    --green-light:  #F0F7EA;
+    --green-bright: #AAFF00;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--black); font-family: 'DM Sans', sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; background: rgba(250,250,247,0.94); backdrop-filter: blur(14px); border-bottom: 0.5px solid var(--border); }
+  .nav-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--black); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--light-text); text-decoration: none; transition: color .25s; }
+  .nav-links a:hover { color: var(--black); }
+  .nav-links a.active { color: var(--green); border-bottom: 1px solid var(--green); padding-bottom: 2px; }
+  .hero { padding: 9rem 4rem 5rem; border-bottom: 0.5px solid var(--border); max-width: 1080px; margin: 0 auto; }
+  .hero-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--green); margin-bottom: 2rem; opacity: 0; animation: up .7s ease forwards .1s; }
+  .hero-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 80px); font-weight: 300; line-height: 1.08; color: var(--black); max-width: 740px; margin-bottom: 2.5rem; opacity: 0; animation: up .7s ease forwards .25s; }
+  .hero-headline em { font-style: italic; color: var(--green); }
+  .hero-bottom { display: flex; align-items: flex-start; gap: 4rem; opacity: 0; animation: up .7s ease forwards .4s; }
+  .hero-sub { font-size: 14px; color: var(--body-text); line-height: 1.85; max-width: 420px; border-left: 2px solid var(--green); padding-left: 1.25rem; }
+  .hero-chips { display: flex; gap: .6rem; flex-wrap: wrap; margin-left: auto; padding-top: .25rem; }
+  .chip { font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--green); border: 0.5px solid var(--green); padding: 7px 14px; border-radius: 20px; background: var(--green-light); }
+  .section { max-width: 1080px; margin: 0 auto; padding: 5rem 4rem; }
+  .s-header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1.25rem; border-bottom: 0.5px solid var(--border); margin-bottom: 3rem; }
+  .s-title { font-family: 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--light-text); }
+  .s-count { font-size: 10px; letter-spacing: .15em; color: var(--light-text); }
+  .svc-card { background: var(--bg-card); border: 0.5px solid var(--border); border-radius: 10px; margin-bottom: 1.5rem; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.04); opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease, border-color .3s, box-shadow .3s; }
+  .svc-card.show { opacity: 1; transform: translateY(0); }
+  .svc-card:hover { border-color: var(--green); box-shadow: 0 6px 32px rgba(45,106,0,.08); }
+  .card-head { display: grid; grid-template-columns: 260px 1fr; border-bottom: 0.5px solid var(--border); }
+  .card-id { padding: 2.5rem; background: var(--green-light); border-right: 0.5px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+  .card-num { font-size: 9px; letter-spacing: .22em; text-transform: uppercase; color: var(--green); }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; line-height: 1.05; color: var(--black); margin: 1.5rem 0 .75rem; }
+  .card-strap { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-style: italic; color: var(--body-text); line-height: 1.6; }
+  .card-intro { padding: 2.5rem; font-size: 13px; color: var(--body-text); line-height: 1.9; }
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.5px solid var(--border); }
+  .col { padding: 2rem 2.5rem; }
+  .col:first-child { border-right: 0.5px solid var(--border); }
+  .col-label { font-size: 9px; letter-spacing: .25em; text-transform: uppercase; color: var(--light-text); margin-bottom: 1.2rem; }
+  .col-list { list-style: none; }
+  .col-list li { font-size: 13px; color: var(--body-text); padding: .5rem 0; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; gap: .7rem; transition: color .2s; }
+  .col-list li:last-child { border-bottom: none; }
+  .col-list li:hover { color: var(--black); }
+  .col-list li::before { content: ''; width: 12px; height: 1px; background: var(--green); flex-shrink: 0; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2.5rem; background: var(--green-light); border-top: 0.5px solid var(--border); }
+  .foot-label { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--green); }
+  .foot-badge { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--green); border: 0.5px solid var(--green); padding: 4px 12px; border-radius: 20px; }
+  .process-wrap { background: var(--bg-dark); }
+  .process-inner { max-width: 1080px; margin: 0 auto; padding: 5rem 4rem; }
+  .p-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+  .p-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 3.5vw, 46px); font-weight: 300; color: #fff; line-height: 1.1; }
+  .p-headline em { font-style: italic; color: var(--green-bright); }
+  .p-note { font-size: 11px; color: #555; line-height: 1.7; max-width: 220px; text-align: right; }
+  .p-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 0.5px solid #1E1E1E; border-radius: 8px; overflow: hidden; background: #1E1E1E; gap: 0.5px; }
+  .p-step { background: #0D0D0D; padding: 2.5rem; transition: background .3s; }
+  .p-step:hover { background: #111; }
+  .p-num { font-size: 9px; letter-spacing: .25em; color: var(--green-bright); opacity: .5; margin-bottom: 1.75rem; }
+  .p-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: #fff; margin-bottom: .6rem; }
+  .p-desc { font-size: 11px; color: #555; line-height: 1.8; padding-bottom: 1.5rem; border-bottom: 0.5px solid #1E1E1E; margin-bottom: 1.5rem; }
+  .p-items { list-style: none; }
+  .p-items li { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #333; padding: .38rem 0; display: flex; align-items: center; gap: .55rem; transition: color .2s; }
+  .p-items li:hover { color: #666; }
+  .p-items li::before { content: ''; width: 10px; height: .5px; background: var(--green-bright); opacity: .3; flex-shrink: 0; }
+  .cta-wrap { border-top: 0.5px solid var(--border); }
+  .cta-inner { max-width: 1080px; margin: 0 auto; padding: 7rem 4rem; display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; }
+  .cta-eyebrow { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--green); margin-bottom: 1.25rem; }
+  .cta-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 300; color: var(--black); line-height: 1.1; margin-bottom: 1rem; }
+  .cta-headline em { font-style: italic; color: var(--green); }
+  .cta-sub { font-size: 13px; color: var(--body-text); line-height: 1.8; }
+  .cta-right { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; flex-shrink: 0; }
+  .cta-btn { display: inline-block; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; background: var(--green); color: #fff; padding: 15px 36px; border-radius: 4px; text-decoration: none; transition: background .25s, transform .2s; white-space: nowrap; font-weight: 500; }
+  .cta-btn:hover { background: #3D8A00; transform: translateY(-2px); }
+  .cta-avail { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--light-text); text-align: right; }
+  footer { border-top: 0.5px solid var(--border); padding: 1.75rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+  .f-name { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--light-text); }
+  .f-copy { font-size: 9px; letter-spacing: .1em; color: var(--light-text); }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 768px) {
+    nav { padding: 1.1rem 1.5rem; } .nav-links { gap: 1.5rem; } .hero { padding: 7rem 1.5rem 3rem; } .hero-bottom { flex-direction: column; gap: 1.5rem; } .hero-chips { margin-left: 0; } .section { padding: 3rem 1.5rem; } .card-head { grid-template-columns: 1fr; } .card-id { border-right: none; border-bottom: 0.5px solid var(--border); } .card-body { grid-template-columns: 1fr; } .col:first-child { border-right: none; border-bottom: 0.5px solid var(--border); } .process-inner { padding: 3rem 1.5rem; } .p-top { flex-direction: column; gap: 1rem; } .p-note { text-align: left; max-width: 100%; } .p-grid { grid-template-columns: 1fr; } .cta-inner { padding: 4rem 1.5rem; grid-template-columns: 1fr; } .cta-right { align-items: flex-start; } .cta-avail { text-align: left; } footer { padding: 1.5rem; flex-direction: column; gap: .5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <span class="nav-name">Neetu Sodhi</span>
+  <ul class="nav-links">
+    <li><a href="https://website.beacons.ai/neetusodhi">About</a></li>
+    <li><a href="#" class="active">Services</a></li>
+    <li><a href="https://instagram.com/neetusodhiwrites">Instagram</a></li>
+  </ul>
+</nav>
+<section style="background: var(--bg); border-bottom: 0.5px solid var(--border);">
+  <div class="hero">
+    <p class="hero-label">Services — Neetu Sodhi</p>
+    <h1 class="hero-headline">Copy that closes the gap<br>between your offer<br>and your <em>ideal client.</em></h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Every word is built on deep buyer psychology — not trends, not templates, not guesswork. I help coaches turn strong offers into clients by fixing the real problem: perception.</p>
+      <div class="hero-chips">
+        <span class="chip">Email Copy</span>
+        <span class="chip">Sales Pages</span>
+        <span class="chip">Ads Copy</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section">
+  <div class="s-header">
+    <span class="s-title">What I offer</span>
+    <span class="s-count">03 services — coaches only</span>
+  </div>
+  <div class="svc-card">
+    <div class="card-head">
+      <div class="card-id">
+        <span class="card-num">01 / 03</span>
+        <div>
+          <h2 class="card-title">Email<br>Copy</h2>
+          <p class="card-strap">Emails that feel written for one person — because psychologically, they are.</p>
+        </div>
+      </div>
+      <p class="card-intro">Most coaching emails get opened and forgotten. Yours won't. I write emails built on the exact words your audience uses to describe their own pain — so every message lands like it was written just for them. From cold to curious. From curious to convinced. From convinced to clients.</p>
+    </div>
+    <div class="card-body">
+      <div class="col">
+        <p class="col-label">What's included</p>
+        <ul class="col-list">
+          <li>Welcome & onboarding sequences</li>
+          <li>Launch email campaigns</li>
+          <li>Nurture sequences</li>
+          <li>Re-engagement emails</li>
+          <li>Promotional broadcasts</li>
+        </ul>
+      </div>
+      <div class="col">
+        <p class="col-label">Best for</p>
+        <ul class="col-list">
+          <li>Building trust with cold audiences</li>
+          <li>Nurturing leads before a launch</li>
+          <li>Coaching program enrollments</li>
+          <li>Staying top of mind consistently</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-foot">
+      <span class="foot-label">Exclusively for coaches</span>
+      <span class="foot-badge">Email Copy</span>
+    </div>
+  </div>
+  <div class="svc-card">
+    <div class="card-head">
+      <div class="card-id">
+        <span class="card-num">02 / 03</span>
+        <div>
+          <h2 class="card-title">Sales<br>Pages</h2>
+          <p class="card-strap">A conversation with your buyer's doubts, desires, and decisions.</p>
+        </div>
+      </div>
+      <p class="card-intro">A sales page isn't a features list. It's a mirror your coaching client looks into and thinks — this is exactly what I need. I write pages that don't just explain your program. They speak to every fear, answer every objection, and remove every reason not to take the next step.</p>
+    </div>
+    <div class="card-body">
+      <div class="col">
+        <p class="col-label">What's included</p>
+        <ul class="col-list">
+          <li>Long-form sales pages</li>
+          <li>Short-form landing pages</li>
+          <li>Webinar registration pages</li>
+          <li>Lead magnet opt-in pages</li>
+          <li>Challenge sign-up pages</li>
+        </ul>
+      </div>
+      <div class="col">
+        <p class="col-label">Best for</p>
+        <ul class="col-list">
+          <li>High-ticket coaching offers</li>
+          <li>Group program launches</li>
+          <li>Course & membership enrollments</li>
+          <li>1:1 coaching applications</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-foot">
+      <span class="foot-label">Exclusively for coaches</span>
+      <span class="foot-badge">Sales Pages</span>
+    </div>
+  </div>
+  <div class="svc-card">
+    <div class="card-head">
+      <div class="card-id">
+        <span class="card-num">03 / 03</span>
+        <div>
+          <h2 class="card-title">Ads<br>Copy</h2>
+          <p class="card-strap">Stop the right person. Speak to their exact pain. Make the click feel inevitable.</p>
+        </div>
+      </div>
+      <p class="card-intro">Scroll-stopping isn't the goal — conversion is. I write ads that find your ideal coaching client in the feed, speak directly to what they're already feeling underneath, and make taking the next step feel like the only logical choice. Built on research, not assumptions.</p>
+    </div>
+    <div class="card-body">
+      <div class="col">
+        <p class="col-label">What's included</p>
+        <ul class="col-list">
+          <li>Meta (Facebook & Instagram) ads</li>
+          <li>Ad hooks and headlines</li>
+          <li>A/B testing copy variations</li>
+          <li>Retargeting ad copy</li>
+        </ul>
+      </div>
+      <div class="col">
+        <p class="col-label">Best for</p>
+        <ul class="col-list">
+          <li>Cold traffic campaigns</li>
+          <li>Lead generation for coaches</li>
+          <li>Webinar & challenge registrations</li>
+          <li>Retargeting warm audiences</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-foot">
+      <span class="foot-label">Exclusively for coaches</span>
+      <span class="foot-badge">Ads Copy</span>
+    </div>
+  </div>
+</div>
+<div class="process-wrap">
+  <div class="process-inner">
+    <div class="p-top">
+      <h2 class="p-headline">Before writing a single word,<br><em>I study everything.</em></h2>
+      <p class="p-note">The same three-step process on every project. No exceptions. No shortcuts.</p>
+    </div>
+    <div class="p-grid">
+      <div class="p-step">
+        <p class="p-num">01 — Understand</p>
+        <h3 class="p-name">Understand</h3>
+        <p class="p-desc">I learn your coaching business inside out before a word is written.</p>
+        <ul class="p-items">
+          <li>Offer & program structure</li>
+          <li>Positioning</li>
+          <li>Brand voice</li>
+          <li>Market & competitors</li>
+        </ul>
+      </div>
+      <div class="p-step">
+        <p class="p-num">02 — Research</p>
+        <h3 class="p-name">Research</h3>
+        <p class="p-desc">I study the people behind the purchase — not just the purchase.</p>
+        <ul class="p-items">
+          <li>Audience language</li>
+          <li>Motivations & desires</li>
+          <li>Objections & fears</li>
+          <li>Decision-making patterns</li>
+        </ul>
+      </div>
+      <div class="p-step">
+        <p class="p-num">03 — Validate</p>
+        <h3 class="p-name">Validate</h3>
+        <p class="p-desc">I test before scaling — every decision is data-driven, not assumed.</p>
+        <ul class="p-items">
+          <li>Message testing</li>
+          <li>Offer testing</li>
+          <li>Audience feedback</li>
+          <li>Data-driven refinements</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cta-wrap">
+  <div class="cta-inner">
+    <div>
+      <p class="cta-eyebrow">Let's work together</p>
+      <h2 class="cta-headline">Ready to make your<br>coaching offer <em>impossible<br>to ignore?</em></h2>
+      <p class="cta-sub">DM me on Instagram and let's figure out exactly where your messaging needs work.</p>
+    </div>
+    <div class="cta-right">
+      <a href="https://instagram.com/neetusodhiwrites" class="cta-btn">DM me on Instagram</a>
+      <p class="cta-avail">Currently accepting new clients — Q3 2026</p>
+    </div>
+  </div>
+</div>
+<footer>
+  <span class="f-name">Neetu Sodhi</span>
+  <span class="f-copy">©2026 All Rights Reserved</span>
+</footer>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('show'), i * 140);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.svc-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
